@@ -631,7 +631,7 @@ input[type="range"] {
       <!-- PANTALLA DEL QUIZ -->
       <section id="screen-quiz" class="screen" aria-labelledby="quiz-progress-label">
         <div class="quiz-top">
-          <button id="leave-btn" class="btn-ghost" type="button">← Salir</button>
+          <button id="leave-btn" class="btn-ghost" type="button">← Cambiar ajustes</button>
           <span id="quiz-progress-label" class="quiz-counter">Pregunta 1 de 10</span>
         </div>
         <div class="progress-track" role="progressbar" aria-label="Progreso del quiz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -1561,6 +1561,15 @@ window.QUESTION_BANK = [
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
+  function openHome() {
+    try {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search + "#menu");
+    } catch (e) {
+      /* algunos navegadores no permiten modificar el historial en archivos locales */
+    }
+    showScreen("home");
+  }
+
   function renderHomeControls() {
     els.unitList.innerHTML = UNITS.map(function (unit) {
       var active = unit.id === selectedUnit;
@@ -1615,6 +1624,11 @@ window.QUESTION_BANK = [
     checked = false;
     answers = new Array(questions.length);
 
+    try {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (e) {
+      /* ignorar si el navegador bloquea el historial */
+    }
     showScreen("quiz");
     renderQuestion();
   }
@@ -1769,11 +1783,11 @@ window.QUESTION_BANK = [
   els.nextBtn.addEventListener("click", nextQuestion);
 
   els.leaveBtn.addEventListener("click", function () {
-    if (window.confirm("¿Salir del quiz? Perderás tu avance.")) showScreen("home");
+    if (window.confirm("¿Ir a los ajustes? Perderás el avance de este intento.")) openHome();
   });
 
   els.retryBtn.addEventListener("click", startQuiz);
-  els.homeBtn.addEventListener("click", function () { showScreen("home"); });
+  els.homeBtn.addEventListener("click", openHome);
 
   els.resetHistoryBtn.addEventListener("click", function () {
     if (!window.confirm("¿Borrar el historial para que puedan aparecer preguntas ya vistas?")) return;
@@ -1784,7 +1798,14 @@ window.QUESTION_BANK = [
 
   renderHomeControls();
   updateDifficulty();
-  showScreen("home");
+
+  var wantsMenu = window.location.hash === "#menu" || /(?:^|[?&])menu=1(?:&|$)/.test(window.location.search);
+  if (wantsMenu) {
+    showScreen("home");
+  } else {
+    // Al abrir el enlace, entra directo al quiz con los ajustes por defecto.
+    startQuiz();
+  }
 })();
 
 </script>
