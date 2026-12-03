@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz de Química · 1° Medio</title>
+  <meta name="description" content="Quiz de estudio de química 1° medio, por unidades y dificultad. Sin respuestas automáticas. Hecho por Vicente Martel." />
+  <meta name="theme-color" content="#f6f5f1" />
+  <meta property="og:title" content="Quiz de Química · 1° Medio" />
+  <meta property="og:description" content="Elige unidad y dificultad, y estudia para el examen. Sin respuestas automáticas. Hecho por Vicente Martel." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%234f7d75'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='bold' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E" />
+  <style>
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #26302e;
+  --muted: #5f6a66;
+  --line: #e5e7e1;
+  --accent: #46716a;
+  --accent-dark: #3c625c;
+  --accent-soft: #edf5f2;
+  --good: #3c8c62;
+  --good-soft: #eaf6ee;
+  --bad: #c56b6b;
+  --bad-soft: #fceded;
+  --shadow: 0 10px 30px rgba(38, 48, 46, 0.05);
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: min(880px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 26px 0 22px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.brand-name { font-size: 19px; font-weight: 750; letter-spacing: -0.03em; }
+.brand-dot { color: var(--accent); }
+
+.topbar-tag {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: #eeede8;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+main { flex: 1; }
+
+.screen { display: none; animation: fade-in 0.25s ease both; }
+.screen.is-active { display: block; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero { padding: 20px 0 30px; }
+
+h1, h2 { letter-spacing: -0.035em; line-height: 1.18; }
+
+.hero h1,
+.results-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+}
+
+.hero-sub {
+  margin: 12px 0 0;
+  color: var(--muted);
+  max-width: 580px;
+  font-size: 15px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.panel-compact { padding-bottom: 26px; }
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.step-number {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.panel-head h2 { margin: 1px 0 2px; font-size: 19px; }
+.panel-head p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.unit-card {
+  position: relative;
+  text-align: left;
+  background: #fbfbf9;
+  border: 1.5px solid var(--line);
+  border-radius: 15px;
+  padding: 16px 16px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.unit-card:hover { border-color: #a9c4bd; transform: translateY(-1px); }
+.unit-card:focus-visible,
+.chip:focus-visible,
+.btn:focus-visible,
+.btn-ghost:focus-visible,
+.option:focus-visible,
+input[type="range"]:focus-visible {
+  outline: 3px solid rgba(79, 125, 117, 0.35);
+  outline-offset: 2px;
+}
+
+.unit-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.unit-card-number {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.unit-card-title {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.unit-card-desc {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.unit-card-check {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #ccd3ce;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: transparent;
+}
+
+.unit-card.is-selected .unit-card-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.difficulty-box {
+  background: #fafaf8;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px 20px;
+}
+
+.difficulty-value { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.difficulty-value > span {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.06em;
+  min-width: 38px;
+}
+.difficulty-value strong { display: block; font-size: 16px; }
+.difficulty-value small { display: block; color: var(--muted); font-size: 13px; }
+
+input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  border: 1.5px solid var(--line);
+  background: #fbfbf9;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.chip:hover { border-color: #a9c4bd; }
+.chip.is-selected {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #fff;
+  font-weight: 700;
+}
+
+.start-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  padding: 10px 0 34px;
+}
+
+.btn {
+  border: 1.5px solid var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, opacity 0.15s;
+}
+.btn:hover:not(:disabled) { background: var(--accent); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn-large { padding: 15px 26px; font-size: 15px; }
+
+.btn-secondary {
+  background: #fff;
+  color: var(--accent-dark);
+}
+.btn-secondary:hover:not(:disabled) { background: var(--accent-soft); }
+
+.btn-ghost {
+  background: transparent;
+  border: 0;
+  padding: 6px 2px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-ghost:hover { color: var(--accent); }
+
+.no-repeat-note { margin: 0; color: var(--muted); font-size: 12px; }
+.no-repeat-note span { color: var(--accent); }
+
+/* Quiz */
+.quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 12px;
+}
+.quiz-counter { color: var(--muted); font-size: 13px; font-weight: 700; }
+
+.progress-track {
+  height: 7px;
+  background: #e6e8e2;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 30px;
+  margin-bottom: 36px;
+}
+
+.question-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tag {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tag-soft { background: #f0efeb; color: var(--muted); }
+
+.question-text {
+  margin: 0 0 26px;
+  font-size: clamp(1.35rem, 4vw, 1.9rem);
+  font-weight: 750;
+  line-height: 1.32;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  min-height: 62px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.option:hover:not(:disabled) { border-color: #a9c4bd; background: #fcfdfc; }
+
+.option-letter {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #f0f1ed;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+.option-text { font-size: 14px; line-height: 1.4; }
+
+.option.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.option.is-selected .option-letter { background: var(--accent); color: #fff; }
+.option.is-correct {
+  border-color: #8cc3a1;
+  background: var(--good-soft);
+}
+.option.is-correct .option-letter { background: var(--good); color: #fff; }
+.option.is-wrong {
+  border-color: #e3a1a1;
+  background: var(--bad-soft);
+}
+.option.is-wrong .option-letter { background: var(--bad); color: #fff; }
+
+.feedback {
+  margin-top: 18px;
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: 14px;
+}
+.feedback.is-good { background: var(--good-soft); color: #275c40; }
+.feedback.is-bad { background: var(--bad-soft); color: #8b4444; }
+.feedback-head { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; }
+.feedback-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+.feedback.is-good .feedback-icon { background: var(--good); }
+.feedback.is-bad .feedback-icon { background: var(--bad); }
+.feedback p { margin: 0; line-height: 1.5; }
+
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.keyboard-hint { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+
+/* Resultados */
+.results-hero { padding: 22px 0 24px; }
+.score-line { display: flex; align-items: center; gap: 22px; margin-top: 18px; flex-wrap: wrap; }
+.score-percent {
+  font-size: clamp(3.5rem, 12vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.07em;
+}
+.score-detail strong { display: block; font-size: 17px; }
+.score-detail p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+.results-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 34px; }
+.results-actions .btn-ghost { margin-left: auto; }
+
+.review-head { margin-bottom: 14px; }
+.review-head h2 { margin: 0 0 2px; font-size: 21px; }
+.review-head p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.review-list { display: grid; gap: 10px; padding-bottom: 40px; }
+
+.review-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--good);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.review-item.is-wrong { border-left-color: var(--bad); }
+.review-item-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.review-status {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--good-soft);
+  color: var(--good);
+}
+.review-item.is-wrong .review-status { background: var(--bad-soft); color: var(--bad); }
+.review-question { margin: 10px 0 8px; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.review-answer { margin: 0; font-size: 13px; }
+.review-answer strong { font-weight: 800; }
+.review-why { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+.footer {
+  margin-top: auto;
+  padding: 22px 0 26px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 620px) {
+  .app { padding: 0 14px; }
+  .topbar { padding-top: 18px; }
+  .topbar-tag { font-size: 10px; padding: 5px 9px; }
+  .hero { padding-top: 12px; }
+  .panel { padding: 18px; }
+  .quiz-card { padding: 20px; }
+  .options { grid-template-columns: 1fr; }
+  .option { min-height: 66px; }
+  .option-text { font-size: 15px; }
+  .start-row .btn { width: 100%; }
+  .results-actions .btn-ghost { margin-left: 0; }
+  .review-item { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span class="brand-name">Química<span class="brand-dot">.</span></span>
+      </div>
+      <span class="topbar-tag">1° Medio · Examen 2026</span>
+    </header>
+
+    <main>
+      <!-- PANTALLA DE INICIO -->
+      <section id="screen-home" class="screen is-active" aria-labelledby="home-title">
+        <div class="hero">
+          <p class="eyebrow">Modo estudio</p>
+          <h1 id="home-title">Elige qué quieres repasar.</h1>
+          <p class="hero-sub">Preguntas del cuestionario de química. Sin presión, sin Cronómetro y sin respuestas automáticas.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="step-number">01</span>
+            <div>
+              <h2>Unidad</h2>
+              <p>Selecciona el tema que quieres estudiar.</p>
+            </div>
+          </div>
+          <div id="unit-list" class="unit-grid" role="radiogroup" aria-label="Unidad a estudiar"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="step-number">02</span>
+            <div>
+              <h2>Dificultad</h2>
+              <p>Entre más alta, más difícil. Entre más baja, más fácil.</p>
+            </div>
+          </div>
+
+          <div class="difficulty-box">
+            <div class="difficulty-value">
+              <span id="difficulty-number">3</span>
+              <div>
+                <strong id="difficulty-name">Media</strong>
+                <small id="difficulty-hint">Un equilibrio entre lo básico y lo complejo.</small>
+              </div>
+            </div>
+            <input id="difficulty-range" type="range" min="1" max="5" step="1" value="3"
+                   aria-label="Nivel de dificultad, de 1 fácil a 5 difícil" />
+            <div class="range-labels" aria-hidden="true">
+              <span>1 · Muy fácil</span>
+              <span>3 · Media</span>
+              <span>5 · Muy difícil</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-compact">
+          <div class="panel-head">
+            <span class="step-number">03</span>
+            <div>
+              <h2>Cantidad</h2>
+              <p>Cuantas preguntas quieres responder.</p>
+            </div>
+          </div>
+          <div id="count-list" class="chip-row" role="radiogroup" aria-label="Cantidad de preguntas"></div>
+        </div>
+
+        <div class="start-row">
+          <button id="start-btn" class="btn btn-primary btn-large" type="button">
+            Comenzar quiz <span aria-hidden="true">→</span>
+          </button>
+          <p class="no-repeat-note"><span aria-hidden="true">✦</span> Sin repeticiones: cada pregunta aparece una sola vez.</p>
+        </div>
+      </section>
+
+      <!-- PANTALLA DEL QUIZ -->
+      <section id="screen-quiz" class="screen" aria-labelledby="quiz-progress-label">
+        <div class="quiz-top">
+          <button id="leave-btn" class="btn-ghost" type="button">← Salir</button>
+          <span id="quiz-progress-label" class="quiz-counter">Pregunta 1 de 10</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Progreso del quiz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="question-meta">
+            <span id="question-unit" class="tag">Unidad 1</span>
+            <span id="question-level" class="tag tag-soft">Nivel 3</span>
+          </div>
+          <h2 id="question-text" class="question-text"></h2>
+          <div id="options" class="options" role="group" aria-label="Opciones de respuesta"></div>
+
+          <div id="feedback" class="feedback" hidden aria-live="polite">
+            <div class="feedback-head">
+              <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+              <strong id="feedback-title"></strong>
+            </div>
+            <p id="feedback-explanation"></p>
+          </div>
+
+          <div class="quiz-actions">
+            <button id="check-btn" class="btn btn-primary" type="button" disabled>Comprobar respuesta</button>
+            <button id="next-btn" class="btn btn-primary" type="button" hidden>Siguiente pregunta →</button>
+          </div>
+          <p class="keyboard-hint">Solo tú respondes: elige una alternativa y luego pulsa «Comprobar respuesta». Nada se corrige automáticamente.</p>
+        </div>
+      </section>
+
+      <!-- PANTALLA DE RESULTADOS -->
+      <section id="screen-results" class="screen" aria-labelledby="results-title">
+        <div class="results-hero">
+          <p class="eyebrow">Resultado</p>
+          <h1 id="results-title">Listo, terminaste.</h1>
+          <div class="score-line">
+            <span id="score-percent" class="score-percent">0%</span>
+            <div class="score-detail">
+              <strong id="score-count">0 de 0 correctas</strong>
+              <p id="score-message"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="retry-btn" class="btn btn-primary" type="button">Nuevas preguntas <span aria-hidden="true">↻</span></button>
+          <button id="home-btn" class="btn btn-secondary" type="button">Volver al inicio</button>
+          <button id="reset-history-btn" class="btn-ghost" type="button">Reiniciar historial de preguntas</button>
+        </div>
+
+        <div class="review-head">
+          <h2>Revisión</h2>
+          <p>Aquí están todas tus respuestas y por qué cada una es correcta o incorrecta.</p>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>(hecho por vicente martel)</span>
+    </footer>
+  </div>
+
+  <script>
+/* Banco de preguntas extraído y adaptado del cuestionario de Química 1° Medio (examen 2026).
+   Cada pregunta tiene: id, unidad (1-4), nivel (1-5), enunciado, 4 opciones,
+   índice de la respuesta correcta y una explicación breve. */
+
+window.QUESTION_BANK = [
+  // ---------- UNIDAD 1: Reacciones químicas cotidianas ----------
+  {
+    id: "u1-01", unit: 1, level: 1,
+    q: "¿Cuál de estos cambios es un cambio físico?",
+    options: ["Quemar carbón", "Derretir hielo", "Oxidar un clavo", "Fermentar uvas"],
+    answer: 1,
+    why: "Derretir hielo solo cambia el estado de la materia (sólido → líquido): no aparece una sustancia nueva."
+  },
+  {
+    id: "u1-02", unit: 1, level: 1,
+    q: "Según la ley de conservación de la masa, en una reacción química…",
+    options: ["Se crea masa nueva", "La masa total se conserva", "Siempre se pierde masa", "Depende del color de los reactantes"],
+    answer: 1,
+    why: "La materia no se crea ni se destruye: la masa total de los reactantes es igual a la de los productos."
+  },
+  {
+    id: "u1-03", unit: 1, level: 1,
+    q: "¿Cuál de estas situaciones es una reacción química cotidiana?",
+    options: ["Evaporar agua", "Cortar papel", "Oxidar un clavo de hierro", "Doblar un alambre"],
+    answer: 2,
+    why: "La oxidación del hierro forma un compuesto nuevo (óxido de hierro u óxido). Los otros son cambios físicos."
+  },
+  {
+    id: "u1-03b", unit: 1, level: 1,
+    q: "¿Qué ocurre en un cambio químico?",
+    options: ["Se forman sustancias nuevas", "Solo cambia la forma", "Solo cambia el tamaño", "Solo cambia el estado"],
+    answer: 0,
+    why: "En un cambio químico los reactantes se transforman en productos con propiedades distintas."
+  },
+  {
+    id: "u1-03c", unit: 1, level: 1,
+    q: "¿Cuál ejemplo es una reacción química presente en la vida diaria?",
+    options: ["Hervir agua", "Romper una botella", "Cocinar un huevo", "Congelar jugo"],
+    answer: 2,
+    why: "Al cocinar un huevo cambian sus proteínas y se forman sustancias nuevas: es un cambio químico."
+  },
+  {
+    id: "u1-04", unit: 1, level: 2,
+    q: "¿Qué evidencia suele indicar que ocurrió una reacción química?",
+    options: ["Cambio de color o desprendimiento de gas", "Solo un cambio de forma", "Solo un cambio de tamaño", "Ningún cambio observable"],
+    answer: 0,
+    why: "Luz, color, olor, gas, precipitado o temperatura son evidencias típicas de la formación de nuevas sustancias."
+  },
+  {
+    id: "u1-05", unit: 1, level: 2,
+    q: "¿Cuál de estos procesos es una combustión?",
+    options: ["La fotosíntesis", "Encender una fogata", "Secar ropa en un tendero", "Cortar una manzana"],
+    answer: 1,
+    why: "La fogata es una combustión: un combustible reacciona con oxígeno y libera calor y luz."
+  },
+  {
+    id: "u1-06", unit: 1, level: 2,
+    q: "¿Qué estado de la materia tiene partículas muy separadas que se mueven rápido?",
+    options: ["Sólido", "Líquido", "Gaseoso", "Plasma"],
+    answer: 2,
+    why: "En el gas las partículas están muy separadas y se mueven con rapidez. En el plasma, además, están ionizadas y requieren mucha más energía."
+  },
+  {
+    id: "u1-07", unit: 1, level: 2,
+    q: "¿Qué tipo de cambio ocurre al partir una manzana por la mitad?",
+    options: ["Físico", "Químico", "Nuclear", "No ocurre ningún cambio"],
+    answer: 0,
+    why: "Se modifica la forma y el tamaño, pero la sustancia sigue siendo la misma: es un cambio físico."
+  },
+  {
+    id: "u1-08", unit: 1, level: 3,
+    q: "Respecto a la oxidación de metales, ¿cuál afirmación es correcta?",
+    options: ["Es solo un cambio físico", "Forma compuestos nuevos, como óxidos", "No cambia la masa aunque reaccione", "Solo ocurre si hay llama"],
+    answer: 1,
+    why: "El metal reacciona con el oxígeno del aire y forma óxidos: hay nuevas sustancias, por lo que es una reacción química."
+  },
+  {
+    id: "u1-09", unit: 1, level: 3,
+    q: "¿Qué es la fermentación?",
+    options: [
+      "Un proceso en que microorganismos transforman azúcares, por ejemplo en alcohol o ácido láctico",
+      "Un cambio de estado del agua",
+      "Una combustión con oxígeno",
+      "Una separación mecánica de mezclas"
+    ],
+    answer: 0,
+    why: "La fermentación es una reacción química realizada por microorganismos: por eso se forman sustancias nuevas."
+  },
+  {
+    id: "u1-10", unit: 1, level: 3,
+    q: "¿Cuál grupo contiene solo reacciones químicas?",
+    options: [
+      "Derretir hielo, secar ropa, cortar pan",
+      "Quemar madera, oxidar hierro, fermentar uvas",
+      "Evaporar agua, doblar metal, mezclar arena",
+      "Romper vidrio, congelar agua, filtrar jugo"
+    ],
+    answer: 1,
+    why: "Quemar, oxidar y fermentar producen nuevas sustancias. Los demás ejemplos son cambios físicos."
+  },
+  {
+    id: "u1-11", unit: 1, level: 3,
+    q: "La descomposición de materia orgánica en un basural es…",
+    options: ["Un cambio físico", "Un cambio químico", "Solo un cambio de estado", "Una reacción que no ocurre en la naturaleza"],
+    answer: 1,
+    why: "Al descomponerse, la materia orgánica se transforma en otras sustancias (por ejemplo, gases y humus): es una reacción química."
+  },
+  {
+    id: "u1-12", unit: 1, level: 4,
+    q: "Al quemar carbón parece que la masa 'desaparece'. ¿Cuál es la explicación correcta?",
+    options: [
+      "Los gases se escapan al ambiente, pero en un sistema cerrado la masa total se conserva",
+      "La combustión crea masa nueva",
+      "El oxígeno del aire no participa en la reacción",
+      "La ley de conservación no se aplica a los gases"
+    ],
+    answer: 0,
+    why: "El carbono se combina con oxígeno y forma CO₂ gaseoso. Si se pudiera medir todo en un recipiente cerrado, la masa sería la misma."
+  },
+  {
+    id: "u1-13", unit: 1, level: 4,
+    q: "Respecto al petróleo derramado en el mar, ¿cuál afirmación es correcta?",
+    options: [
+      "Es una combustión que elimina los residuos",
+      "Es una liberación de sustancias que daña ecosistemas y no es una combustión",
+      "Es un cambio físico totalmente inofensivo",
+      "Mejora la calidad del agua al diluirse"
+    ],
+    answer: 1,
+    why: "Un derrame contamina el agua y afecta a los seres vivos. No es una combustión: no hay reacción con oxígeno que produzca calor y luz."
+  },
+  {
+    id: "u1-14", unit: 1, level: 4,
+    q: "¿Cuál de estos pares está correctamente clasificado?",
+    options: [
+      "Hielo derritiéndose → cambio químico",
+      "Leche cortada en un vaso → cambio químico",
+      "Ropa secándose → cambio químico",
+      "Helado derritiéndose → cambio químico"
+    ],
+    answer: 1,
+    why: "La leche cortada cambia su composición por acción de bacterias o ácidos: se forman sustancias nuevas. Derretir o secar son cambios físicos."
+  },
+  {
+    id: "u1-15", unit: 1, level: 4,
+    q: "En una fogata aparecen luz, calor, humo y ceniza. ¿Qué significa eso?",
+    options: [
+      "Solo hay cambios físicos",
+      "Se formaron sustancias nuevas durante la combustión",
+      "No ocurre ninguna reacción",
+      "La madera conserva su composición original"
+    ],
+    answer: 1,
+    why: "El humo y la ceniza son productos nuevos de la combustión de la madera, junto con el calor y la luz liberados."
+  },
+  {
+    id: "u1-16", unit: 1, level: 5,
+    q: "¿Cuál es la función principal de la capa de ozono?",
+    options: [
+      "Absorber parte de la radiación ultravioleta del Sol",
+      "Producir el oxígeno que respiramos",
+      "Regular la temperatura del mar",
+      "Filtrar todo el dióxido de carbono atmosférico"
+    ],
+    answer: 0,
+    why: "El ozono (O₃) de la estratósfera absorbe radiación UV dañina, protegiendo a los seres vivos."
+  },
+  {
+    id: "u1-17", unit: 1, level: 5,
+    q: "¿Qué sucede con el ozono (O₃) cuando actúan los CFC en la atmósfera?",
+    options: [
+      "Se transforma en oxígeno molecular (O₂), rompiendo su ciclo natural",
+      "Aumenta su concentración de forma permanente",
+      "Se convierte en agua",
+      "No sufre ningún cambio"
+    ],
+    answer: 0,
+    why: "El cloro liberado de los CFC cataliza la conversión de O₃ en O₂, destruyendo ozono más rápido de lo que se regenera."
+  },
+  {
+    id: "u1-18", unit: 1, level: 5,
+    q: "Respecto a los CFC (clorofluorocarbonos), ¿cuál afirmación es correcta?",
+    options: [
+      "Bajo radiación UV liberan cloro, que cataliza la destrucción del ozono",
+      "Son gases inertes sin efecto ambiental",
+      "Se fabrican para reforzar la capa de ozono",
+      "Son producidos naturalmente por las plantas en grandes cantidades"
+    ],
+    answer: 0,
+    why: "La radiación UV rompe los CFC y libera átomos de cloro, que actúan como catalizadores en la destrucción del ozono."
+  },
+
+  // ---------- UNIDAD 2: Reacciones químicas ----------
+  {
+    id: "u2-01", unit: 2, level: 1,
+    q: "En una reacción química, ¿cómo se llaman las sustancias que reaccionan?",
+    options: ["Productos", "Reactantes", "Catalizadores", "Disolventes"],
+    answer: 1,
+    why: "Los reactantes son las sustancias iniciales; los productos son las sustancias que se forman."
+  },
+  {
+    id: "u2-02", unit: 2, level: 1,
+    q: "¿Cómo se llaman las sustancias que se forman al terminar una reacción?",
+    options: ["Reactantes", "Productos", "Mezclas", "Iones"],
+    answer: 1,
+    why: "Los productos son las sustancias nuevas originadas a partir de los reactantes."
+  },
+  {
+    id: "u2-03", unit: 2, level: 1,
+    q: "Una reacción que libera calor al medio es…",
+    options: ["Endotérmica", "Exotérmica", "Neutra", "Instantánea"],
+    answer: 1,
+    why: "Las reacciones exotérmicas entregan energía al entorno, por ejemplo la combustión."
+  },
+  {
+    id: "u2-03b", unit: 2, level: 1,
+    q: "En la ecuación H₂ + O₂ → H₂O, el H₂ y el O₂ son…",
+    options: ["Reactantes", "Productos", "Catalizadores", "Residuos"],
+    answer: 0,
+    why: "Los reactantes están a la izquierda de la flecha; a la derecha están los productos."
+  },
+  {
+    id: "u2-03c", unit: 2, level: 1,
+    q: "¿Qué se conserva siempre en una reacción química según la ley de conservación de la masa?",
+    options: ["La masa total", "El volumen", "La temperatura", "El color"],
+    answer: 0,
+    why: "Aunque cambien las sustancias, la masa total de los átomos participantes se mantiene."
+  },
+  {
+    id: "u2-04", unit: 2, level: 2,
+    q: "¿Qué caracteriza a una reacción endotérmica?",
+    options: [
+      "Absorbe energía del entorno",
+      "Libera calor hacia el entorno",
+      "No intervienen energías",
+      "Siempre ocurre muy rápido"
+    ],
+    answer: 0,
+    why: "Endotérmica significa que la reacción toma energía del medio; por eso el entorno se enfría."
+  },
+  {
+    id: "u2-05", unit: 2, level: 2,
+    q: "¿Qué es un sistema abierto?",
+    options: [
+      "Intercambia materia y energía con el entorno",
+      "Solo intercambia energía",
+      "No intercambia nada",
+      "Solo intercambia materia"
+    ],
+    answer: 0,
+    why: "En un sistema abierto pueden entrar y salir tanto materia como energía. Una olla destapada es un ejemplo."
+  },
+  {
+    id: "u2-06", unit: 2, level: 2,
+    q: "¿Qué es un sistema cerrado?",
+    options: [
+      "Intercambia materia, pero no energía",
+      "Intercambia energía, pero no materia",
+      "No intercambia materia ni energía",
+      "Intercambia materia y energía libremente"
+    ],
+    answer: 1,
+    why: "En el sistema cerrado no entra ni sale materia, pero sí puede intercambiarse energía (calor) con el entorno."
+  },
+  {
+    id: "u2-07", unit: 2, level: 2,
+    q: "¿Cómo se define la velocidad de una reacción química?",
+    options: [
+      "Como la rapidez con que los reactantes se transforman en productos",
+      "Como la cantidad total de calor liberado",
+      "Como el número de átomos presentes",
+      "Como el color final de la mezcla"
+    ],
+    answer: 0,
+    why: "La velocidad indica cuánto cambia la concentración de reactantes o productos por unidad de tiempo."
+  },
+  {
+    id: "u2-08", unit: 2, level: 3,
+    q: "Según el modelo de colisiones, ¿qué necesitan las partículas para reaccionar?",
+    options: [
+      "Chocar con orientación correcta y energía suficiente",
+      "Chocar de cualquier forma, sin importar la energía",
+      "Estar completamente en reposo",
+      "Tener siempre carga eléctrica opuesta"
+    ],
+    answer: 0,
+    why: "Una colisión solo es útil si las partículas chocan con la orientación adecuada y con energía igual o mayor a la de activación."
+  },
+  {
+    id: "u2-09", unit: 2, level: 3,
+    q: "¿Qué es una colisión inefectiva?",
+    options: [
+      "Una colisión en que las partículas chocan, pero no se forma producto",
+      "Una colisión que siempre genera productos",
+      "Una colisión con energía suficiente y orientación correcta",
+      "Un cambio de temperatura sin choques"
+    ],
+    answer: 0,
+    why: "Es inefectiva porque las partículas rebotan sin reaccionar: falta energía o la orientación no fue la correcta."
+  },
+  {
+    id: "u2-10", unit: 2, level: 3,
+    q: "¿Qué es la energía de activación?",
+    options: [
+      "La energía mínima necesaria para que ocurra una reacción",
+      "El calor liberado al finalizar la reacción",
+      "La masa total de los reactantes",
+      "La velocidad final de los productos"
+    ],
+    answer: 0,
+    why: "Es la barrera energética que deben superar las partículas al chocar para transformarse en productos."
+  },
+  {
+    id: "u2-11", unit: 2, level: 3,
+    q: "¿Cuál de estos factores aumenta la velocidad de una reacción?",
+    options: [
+      "Mayor temperatura",
+      "Menor concentración de reactantes",
+      "Menor superficie de contacto",
+      "Ausencia de catalizador"
+    ],
+    answer: 0,
+    why: "Al subir la temperatura las partículas se mueven más rápido, chocan más y con mayor energía."
+  },
+  {
+    id: "u2-12", unit: 2, level: 4,
+    q: "¿Qué es un catalizador?",
+    options: [
+      "Una sustancia que aumenta la velocidad de reacción sin consumirse",
+      "Una sustancia que se consume por completo en la reacción",
+      "Un tipo de producto que siempre es visible",
+      "Una sustancia que cambia los productos obtenidos"
+    ],
+    answer: 0,
+    why: "El catalizador ofrece otra ruta con menor energía de activación y al final queda intacto, por lo que puede reutilizarse."
+  },
+  {
+    id: "u2-13", unit: 2, level: 4,
+    q: "Analiza: 'A mayor superficie de contacto, menor es la velocidad de reacción'. ¿Es correcta?",
+    options: [
+      "Es falsa: a mayor superficie de contacto, mayor velocidad",
+      "Es verdadera: la superficie no influye",
+      "Es verdadera solo si hay luz",
+      "Es falsa: la superficie no influye en nada"
+    ],
+    answer: 0,
+    why: "Más superficie expuesta significa más lugares donde pueden chocar las partículas, por eso la reacción se acelera."
+  },
+  {
+    id: "u2-14", unit: 2, level: 4,
+    q: "Si aumentamos la concentración de los reactantes en un mismo volumen, ¿qué ocurre?",
+    options: [
+      "Aumentan las colisiones y la velocidad de reacción",
+      "Disminuyen las colisiones",
+      "La reacción se detiene",
+      "No cambia nada"
+    ],
+    answer: 0,
+    why: "Hay más partículas por volumen, por lo que chocan más frecuentemente y la reacción es más rápida."
+  },
+  {
+    id: "u2-15", unit: 2, level: 4,
+    q: "Según el calor, ¿qué tipo de reacción es CH₄ + 2O₂ → CO₂ + 2H₂O?",
+    options: ["Exotérmica", "Endotérmica", "De descomposición", "Neutra"],
+    answer: 0,
+    why: "Es una combustión del metano: libera calor y luz, por lo que es exotérmica."
+  },
+  {
+    id: "u2-16", unit: 2, level: 5,
+    q: "Balancea por tanteo: Mn₂O₇ → MnO₂ + O₂. ¿Cuál ecuación es correcta?",
+    options: [
+      "2 Mn₂O₇ → 4 MnO₂ + 3 O₂",
+      "Mn₂O₇ → 2 MnO₂ + O₂",
+      "2 Mn₂O₇ → 2 MnO₂ + 3 O₂",
+      "Mn₂O₇ → MnO₂ + 3 O₂"
+    ],
+    answer: 0,
+    why: "Así hay 4 átomos de Mn y 14 de O a cada lado: 4 MnO₂ aportan 8 O y 3 O₂ aportan 6 O."
+  },
+  {
+    id: "u2-17", unit: 2, level: 5,
+    q: "Balancea: Sb + HCl → SbCl₃ + H₂. ¿Cuál ecuación es correcta?",
+    options: [
+      "2 Sb + 6 HCl → 2 SbCl₃ + 3 H₂",
+      "Sb + 3 HCl → SbCl₃ + H₂",
+      "2 Sb + 3 HCl → 2 SbCl₃ + 3 H₂",
+      "Sb + 6 HCl → SbCl₃ + 3 H₂"
+    ],
+    answer: 0,
+    why: "Se igualan 2 Sb, 6 Cl y 6 H a cada lado; los coeficientes más simples son 2, 6, 2 y 3."
+  },
+  {
+    id: "u2-18", unit: 2, level: 5,
+    q: "¿Cómo se clasifica desde los átomos la reacción 2H₂ + O₂ → 2H₂O?",
+    options: ["Síntesis", "Descomposición", "Sustitución simple", "Doble sustitución"],
+    answer: 0,
+    why: "Dos reactantes simples se unen para formar un único compuesto: es una reacción de síntesis."
+  },
+  {
+    id: "u2-19", unit: 2, level: 5,
+    q: "¿Cómo actúa un catalizador en una reacción?",
+    options: [
+      "Disminuye la energía de activación sin cambiar el balance energético global",
+      "Aumenta la energía de activación de la reacción",
+      "Modifica permanentemente los productos",
+      "Se consume junto con los reactantes"
+    ],
+    answer: 0,
+    why: "El catalizador baja la barrera energética, acelera la reacción y se regenera al final; no cambia cuánto energía se libera o absorbe en total."
+  },
+
+  // ---------- UNIDAD 3: Química cuantitativa ----------
+  {
+    id: "u3-01", unit: 3, level: 1,
+    q: "¿A quién se atribuye la ley de conservación de la masa?",
+    options: ["Antoine Lavoisier", "Niels Bohr", "John Dalton", "Dmitri Mendeléiev"],
+    answer: 0,
+    why: "Lavoisier formuló la ley de conservación de la masa mediante experimentos con recipientes cerrados."
+  },
+  {
+    id: "u3-02", unit: 3, level: 1,
+    q: "En una reacción química, el número total de átomos…",
+    options: ["Se conserva", "Aumenta siempre", "Disminuye siempre", "Depende de la temperatura"],
+    answer: 0,
+    why: "Los átomos no se crean ni se destruyen: solo se reorganizan formando nuevas sustancias. Por eso se balancean las ecuaciones."
+  },
+  {
+    id: "u3-03", unit: 3, level: 1,
+    q: "¿Cómo se abrevia la unidad de masa atómica?",
+    options: ["u", "g", "mol", "L"],
+    answer: 0,
+    why: "La unidad de masa atómica se simboliza con 'u' (antes 'uma'). El gramo, el mol y el litro son otras unidades."
+  },
+  {
+    id: "u3-03b", unit: 3, level: 1,
+    q: "¿Qué indica el subíndice 2 en H₂O?",
+    options: ["Que hay 2 átomos de hidrógeno", "Que hay 2 átomos de oxígeno", "Que la molécula pesa 2 g", "Que hay 2 moléculas de agua"],
+    answer: 0,
+    why: "El subíndice se aplica solo al elemento que está justo antes: en H₂O hay dos hidrógenos y un oxígeno."
+  },
+  {
+    id: "u3-03c", unit: 3, level: 1,
+    q: "Al balancear una ecuación química se busca que…",
+    options: ["haya igual número de átomos de cada elemento a ambos lados", "los productos sean siempre visibles", "la temperatura sea constante", "sobre reactantes"],
+    answer: 0,
+    why: "Balancear significa igualar la cantidad de átomos de cada elemento antes y después de la reacción."
+  },
+  {
+    id: "u3-04", unit: 3, level: 2,
+    q: "Calcula la masa molar del H₂O (H = 1 u; O = 16 u).",
+    options: ["18 g/mol", "16 g/mol", "2 g/mol", "20 g/mol"],
+    answer: 0,
+    why: "2 × 1 + 1 × 16 = 18 u, que equivale a 18 g/mol."
+  },
+  {
+    id: "u3-05", unit: 3, level: 2,
+    q: "Calcula la masa molar del CO₂ (C = 12 u; O = 16 u).",
+    options: ["44 g/mol", "28 g/mol", "32 g/mol", "46 g/mol"],
+    answer: 0,
+    why: "1 × 12 + 2 × 16 = 44 u, es decir 44 g/mol."
+  },
+  {
+    id: "u3-06", unit: 3, level: 2,
+    q: "¿Cómo se calcula la masa molar de un compuesto?",
+    options: [
+      "Sumando las masas atómicas de todos los átomos de su fórmula",
+      "Multiplicando por el volumen",
+      "Dividiendo por la temperatura",
+      "Considerando solo el primer elemento de la fórmula"
+    ],
+    answer: 0,
+    why: "Se multiplica la masa atómica de cada elemento por la cantidad de átomos indicada por los subíndices y se suma todo."
+  },
+  {
+    id: "u3-07", unit: 3, level: 3,
+    q: "Calcula la masa molar de PCl₃ (P = 31 u; Cl = 35,5 u).",
+    options: ["137,5 g/mol", "66 g/mol", "102 g/mol", "100,5 g/mol"],
+    answer: 0,
+    why: "1 × 31 + 3 × 35,5 = 31 + 106,5 = 137,5 g/mol."
+  },
+  {
+    id: "u3-08", unit: 3, level: 3,
+    q: "Calcula la masa molar de Al₂O₃ (Al = 27 u; O = 16 u).",
+    options: ["102 g/mol", "43 g/mol", "86 g/mol", "54 g/mol"],
+    answer: 0,
+    why: "2 × 27 + 3 × 16 = 54 + 48 = 102 g/mol."
+  },
+  {
+    id: "u3-09", unit: 3, level: 3,
+    q: "En CH₄ + 2O₂ → CO₂ + 2H₂O, si reacciona 1 mol de CH₄, ¿qué se forma?",
+    options: [
+      "1 mol de CO₂ y 2 mol de H₂O",
+      "2 mol de CO₂ y 1 mol de H₂O",
+      "1 mol de CO₂ y 1 mol de H₂O",
+      "4 mol de CO₂ y 2 mol de H₂O"
+    ],
+    answer: 0,
+    why: "Los coeficientes de la ecuación balanceada indican la relación: 1 mol de metano produce 1 mol de dióxido de carbono y 2 de agua."
+  },
+  {
+    id: "u3-10", unit: 3, level: 3,
+    q: "Calcula la masa molar de H₂SO₄ (H = 1 u; S = 32 u; O = 16 u).",
+    options: ["98 g/mol", "96 g/mol", "100 g/mol", "90 g/mol"],
+    answer: 0,
+    why: "2 × 1 + 32 + 4 × 16 = 2 + 32 + 64 = 98 g/mol."
+  },
+  {
+    id: "u3-11", unit: 3, level: 4,
+    q: "Según CH₄ + 2O₂ → CO₂ + 2H₂O, ¿cuántos moles de O₂ se necesitan para quemar 2 moles de CH₄?",
+    options: ["4 moles", "2 moles", "1 mol", "8 moles"],
+    answer: 0,
+    why: "La relación es 1 : 2, así que 2 moles de metano requieren 4 moles de oxígeno."
+  },
+  {
+    id: "u3-12", unit: 3, level: 4,
+    q: "En la fotosíntesis 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂, ¿cuántas moléculas de CO₂ se necesitan por molécula de glucosa?",
+    options: ["6", "1", "12", "3"],
+    answer: 0,
+    why: "El coeficiente 6 delante de CO₂ indica que se requieren 6 moléculas para formar 1 de glucosa."
+  },
+  {
+    id: "u3-13", unit: 3, level: 4,
+    q: "Si la masa molar del Al₂O₃ es 102 g/mol, ¿cuánto pesan 2 moles?",
+    options: ["204 g", "102 g", "51 g", "306 g"],
+    answer: 0,
+    why: "Masa = moles × masa molar = 2 × 102 g/mol = 204 g."
+  },
+  {
+    id: "u3-14", unit: 3, level: 4,
+    q: "¿Para qué sirve la estequiometría?",
+    options: [
+      "Para relacionar cantidades de reactantes y productos usando la ecuación balanceada",
+      "Solo para medir gases",
+      "Para reemplazar la ley de conservación de la masa",
+      "Para contar únicamente los moles de los productos"
+    ],
+    answer: 0,
+    why: "La estequiometría usa los coeficientes de la ecuación balanceada para convertir entre moles, masa y número de partículas."
+  },
+  {
+    id: "u3-15", unit: 3, level: 5,
+    q: "¿Cuál es la masa de 3 moles de CO₂? (C = 12 u; O = 16 u)",
+    options: ["132 g", "44 g", "88 g", "176 g"],
+    answer: 0,
+    why: "La masa molar del CO₂ es 44 g/mol; 3 × 44 = 132 g."
+  },
+  {
+    id: "u3-16", unit: 3, level: 5,
+    q: "En 2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O, ¿cuántos moles de O₂ reaccionan por cada mol de butano?",
+    options: ["6,5 moles", "13 moles", "4 moles", "5 moles"],
+    answer: 0,
+    why: "La relación 2 : 13 se reduce a 1 : 6,5, así que cada mol de butano necesita 6,5 moles de oxígeno."
+  },
+  {
+    id: "u3-17", unit: 3, level: 5,
+    q: "En N₂ + 3H₂ → 2NH₃, si reaccionan 3 moles de H₂, ¿cuántos moles de NH₃ se forman?",
+    options: ["2 moles", "1 mol", "3 moles", "6 moles"],
+    answer: 0,
+    why: "La relación H₂ : NH₃ es 3 : 2, por eso 3 moles de hidrógeno rinden 2 moles de amonio."
+  },
+  {
+    id: "u3-18", unit: 3, level: 5,
+    q: "Reaccionan 10 g de A con 8 g de B y se forman 12 g de C. ¿Cuánta masa de reactante sobra?",
+    options: ["6 g", "2 g", "0 g", "4 g"],
+    answer: 0,
+    why: "Entraron 18 g y salieron 12 g de producto; por conservación de la masa, quedan 6 g sin reaccionar."
+  },
+
+  // ---------- UNIDAD 4: Formulación y nomenclatura ----------
+  {
+    id: "u4-01", unit: 4, level: 1,
+    q: "¿Qué es un hidruro?",
+    options: [
+      "Un compuesto formado por un elemento químico e hidrógeno",
+      "Un compuesto formado solo por oxígeno e hidrógeno",
+      "Un compuesto formado por un metal y oxígeno",
+      "Una mezcla de carbono e hidrógeno"
+    ],
+    answer: 0,
+    why: "Los hidruros son compuestos binarios en los que uno de los elementos es hidrógeno, por ejemplo CaH₂ o PH₃."
+  },
+  {
+    id: "u4-02", unit: 4, level: 1,
+    q: "¿Cómo se forma un óxido metálico?",
+    options: ["Metal + oxígeno", "No metal + oxígeno", "Hidrógeno + cloro", "Carbono + hidrógeno"],
+    answer: 0,
+    why: "Los óxidos metálicos resultan de combinar un metal con oxígeno, como el Fe₂O₃ o el Al₂O₃."
+  },
+  {
+    id: "u4-03", unit: 4, level: 1,
+    q: "En la escala de pH, un valor de 7 se considera…",
+    options: ["Neutro", "Ácido", "Básico", "Imposible"],
+    answer: 0,
+    why: "pH 7 indica neutralidad, como el agua pura a 25 °C. Menos de 7 es ácido y más de 7 es básico."
+  },
+  {
+    id: "u4-03b", unit: 4, level: 1,
+    q: "En la fórmula CaH₂, el hidrógeno se representa con el símbolo…",
+    options: ["H", "He", "Hg", "O"],
+    answer: 0,
+    why: "El símbolo del hidrógeno es H; He es helio, Hg es mercurio y O es oxígeno."
+  },
+  {
+    id: "u4-03c", unit: 4, level: 1,
+    q: "Un óxido siempre contiene el elemento…",
+    options: ["Oxígeno", "Hidrógeno", "Cloro", "Carbono"],
+    answer: 0,
+    why: "Los óxidos son compuestos binarios formados por oxígeno y otro elemento."
+  },
+  {
+    id: "u4-04", unit: 4, level: 2,
+    q: "¿Cuál es el nombre sistemático del CaH₂?",
+    options: ["Dihidruro de calcio", "Hidruro de calcio", "Calcio dihidruro", "Óxido de calcio"],
+    answer: 0,
+    why: "Se indica con un prefijo la cantidad de hidrógenos: dihidruro de calcio, tal como aparece en el cuestionario."
+  },
+  {
+    id: "u4-05", unit: 4, level: 2,
+    q: "¿Cuál es la fórmula del monocloruro de hidrógeno (ácido clorhídrico)?",
+    options: ["HCl", "H₂Cl", "ClH₂", "HClO"],
+    answer: 0,
+    why: "Un átomo de hidrógeno y uno de cloro forman HCl; disuelto en agua se llama ácido clorhídrico."
+  },
+  {
+    id: "u4-06", unit: 4, level: 2,
+    q: "¿Qué indica un pH menor a 7?",
+    options: ["Que la sustancia es ácida", "Que la sustancia es básica", "Que la sustancia es neutra", "Que es agua pura"],
+    answer: 0,
+    why: "A menor pH, mayor concentración de iones H⁺: la sustancia es ácida."
+  },
+  {
+    id: "u4-07", unit: 4, level: 2,
+    q: "¿Cómo se forma un óxido no metálico?",
+    options: ["No metal + oxígeno", "Metal + oxígeno", "Hidrógeno + no metal", "Metal + hidrógeno"],
+    answer: 0,
+    why: "Un no metal combinado con oxígeno da un óxido no metálico, como el CO₂ o el Br₂O."
+  },
+  {
+    id: "u4-08", unit: 4, level: 3,
+    q: "¿Cuál es el nombre sistemático del PH₃?",
+    options: ["Trihidruro de fósforo", "Hidruro de fósforo", "Trifosfuro de hidrógeno", "Fosfuro de hidrógeno"],
+    answer: 0,
+    why: "Tres átomos de hidrógeno se nombran con el prefijo 'tri-': trihidruro de fósforo."
+  },
+  {
+    id: "u4-09", unit: 4, level: 3,
+    q: "¿Cuál es el nombre sistemático del IBr₅?",
+    options: ["Pentabromuro de yodo", "Pentayoduro de bromo", "Pentabromuro de yoduro", "Pentayodo de bromo"],
+    answer: 0,
+    why: "El elemento más electronegativo (bromo) se nombra como bromuro con prefijo 'penta-' y luego se indica el yodo."
+  },
+  {
+    id: "u4-10", unit: 4, level: 3,
+    q: "¿Cuál es el nombre sistemático del Fe₂O₃?",
+    options: ["Trióxido de dihierro", "Dióxido de hierro", "Trióxido de hierro", "Hierro trioxídico"],
+    answer: 0,
+    why: "Con prefijos multiplicadores: 2 hierros → 'dihierro' y 3 oxígenos → 'trióxido'. Por el método de Stock sería óxido de hierro (III)."
+  },
+  {
+    id: "u4-11", unit: 4, level: 3,
+    q: "Una sustancia con pH 12 es…",
+    options: ["Básica", "Ácida", "Neutra", "Agua destilada"],
+    answer: 0,
+    why: "Un pH mayor a 7 indica una sustancia básica (alcalina); entre más alto, más básica."
+  },
+  {
+    id: "u4-12", unit: 4, level: 3,
+    q: "¿Cómo se denomina el ácido H₂CO₃?",
+    options: ["Ácido carbónico", "Ácido sulfúrico", "Ácido fosfórico", "Ácido clorhídrico"],
+    answer: 0,
+    why: "H₂CO₃ es el ácido carbónico, presente por ejemplo en las bebidas con gas."
+  },
+  {
+    id: "u4-13", unit: 4, level: 4,
+    q: "¿Cómo se denomina el ácido H₃PO₄?",
+    options: ["Ácido fosfórico", "Ácido sulfúrico", "Ácido carbónico", "Ácido nítrico"],
+    answer: 0,
+    why: "El H₃PO₄ es ácido fosfórico; el ácido sulfúrico es H₂SO₄ y el carbónico es H₂CO₃."
+  },
+  {
+    id: "u4-14", unit: 4, level: 4,
+    q: "¿Cuál es el nombre sistemático del Al₂O₃?",
+    options: ["Trióxido de dialuminio", "Dióxido de aluminio", "Trióxido de aluminio", "Aluminio de oxígeno"],
+    answer: 0,
+    why: "Dos átomos de aluminio y tres de oxígeno → trióxido de dialuminio."
+  },
+  {
+    id: "u4-15", unit: 4, level: 4,
+    q: "¿Cómo se llama el HCl cuando está disuelto en agua?",
+    options: ["Ácido clorhídrico", "Cloruro de hidrógeno gaseoso", "Hidróxido de cloro", "Ácido clórico"],
+    answer: 0,
+    why: "En estado gaseoso es monocloruro de hidrógeno; al disolverse en agua se llama ácido clorhídrico."
+  },
+  {
+    id: "u4-16", unit: 4, level: 4,
+    q: "¿Cuál es el nombre sistemático del MoCl₅?",
+    options: ["Pentacloruro de molibdeno", "Cloruro de molibdeno (V)", "Pentamolibdeno de cloro", "Monocloruro de molibdeno"],
+    answer: 0,
+    why: "Cinco cloros se nombran como 'pentacloruro' y luego el elemento central: pentacloruro de molibdeno."
+  },
+  {
+    id: "u4-17", unit: 4, level: 5,
+    q: "¿Cuál es el nombre sistemático correcto del N₂O₃?",
+    options: ["Trióxido de dinitrógeno", "Dióxido de nitrógeno", "Óxido de nitrógeno (II)", "Trinitrógeno de oxígeno"],
+    answer: 0,
+    why: "Dos nitrógenos y tres oxígenos se nombran como trióxido de dinitrógeno (óxido de nitrógeno (III) por Stock)."
+  },
+  {
+    id: "u4-18", unit: 4, level: 5,
+    q: "¿A qué compuesto corresponde el nombre tetraoxosulfato(VI) de hidrógeno?",
+    options: ["H₂SO₄", "H₂SO₃", "H₃PO₄", "H₂CO₃"],
+    answer: 0,
+    why: "El ion sulfato(VI) es SO₄²⁻; con dos hidrógenos da H₂SO₄, el ácido sulfúrico."
+  },
+  {
+    id: "u4-19", unit: 4, level: 5,
+    q: "Según el ejemplo del cuestionario, ¿cómo se nombra sistemáticamente el Br₂O?",
+    options: ["Monóxido de dibromo", "Dibromo de oxígeno", "Óxido de bromo (II)", "Bromuro de oxígeno"],
+    answer: 0,
+    why: "Un oxígeno → 'monóxido' y dos bromos → 'dibromo': monóxido de dibromo."
+  },
+  {
+    id: "u4-20", unit: 4, level: 5,
+    q: "Respecto al pH, ¿cuál relación es correcta?",
+    options: [
+      "pH = –log[H⁺], por lo que a menor pH mayor concentración de H⁺",
+      "A mayor pH, mayor acidez",
+      "El pH de una base siempre es menor que 7",
+      "El pH no depende de los iones presentes"
+    ],
+    answer: 0,
+    why: "La escala de pH es logarítmica e inversa: cada unidad que baja el pH, la concentración de H⁺ aumenta 10 veces."
+  }
+];
+
+</script>
+  <script>
+(function () {
+  "use strict";
+
+  var UNITS = [
+    { id: "all", title: "Todas las unidades", desc: "Repaso completo para el examen" },
+    { id: 1, title: "Reacciones cotidianas", desc: "Unidad 1 · cambios, masa y ambiente" },
+    { id: 2, title: "Reacciones químicas", desc: "Unidad 2 · colisiones, calor y balanceo" },
+    { id: 3, title: "Química cuantitativa", desc: "Unidad 3 · masas molares y estequiometría" },
+    { id: 4, title: "Formulación y nomenclatura", desc: "Unidad 4 · hidruros, óxidos y pH" }
+  ];
+
+  var LEVELS = {
+    1: { name: "Muy fácil", hint: "Conceptos directos y ejemplos claros.", min: 1, max: 1 },
+    2: { name: "Fácil", hint: "Lo esencial, paso a paso.", min: 1, max: 2 },
+    3: { name: "Media", hint: "Un equilibrio entre lo básico y lo complejo.", min: 2, max: 3 },
+    4: { name: "Difícil", hint: "Hay que analizar y relacionar ideas.", min: 3, max: 4 },
+    5: { name: "Muy difícil", hint: "Cálculos y razonamiento más fino.", min: 4, max: 5 }
+  };
+
+  var COUNTS = [5, 10, 15, "Todas"];
+  var STORAGE_KEY = "quimica-quiz-seen-v1";
+  var LETTERS = ["A", "B", "C", "D"];
+
+  var selectedUnit = "all";
+  var difficulty = 3;
+  var selectedCount = 10;
+
+  var questions = [];
+  var currentIndex = 0;
+  var selectedAnswer = null;
+  var checked = false;
+  var answers = [];
+  var seen = loadSeen();
+
+  var screens = {
+    home: document.getElementById("screen-home"),
+    quiz: document.getElementById("screen-quiz"),
+    results: document.getElementById("screen-results")
+  };
+
+  var els = {
+    unitList: document.getElementById("unit-list"),
+    countList: document.getElementById("count-list"),
+    difficultyRange: document.getElementById("difficulty-range"),
+    difficultyNumber: document.getElementById("difficulty-number"),
+    difficultyName: document.getElementById("difficulty-name"),
+    difficultyHint: document.getElementById("difficulty-hint"),
+    startBtn: document.getElementById("start-btn"),
+    leaveBtn: document.getElementById("leave-btn"),
+    progressLabel: document.getElementById("quiz-progress-label"),
+    progressFill: document.getElementById("progress-fill"),
+    progressTrack: document.querySelector(".progress-track"),
+    questionUnit: document.getElementById("question-unit"),
+    questionLevel: document.getElementById("question-level"),
+    questionText: document.getElementById("question-text"),
+    options: document.getElementById("options"),
+    feedback: document.getElementById("feedback"),
+    feedbackIcon: document.getElementById("feedback-icon"),
+    feedbackTitle: document.getElementById("feedback-title"),
+    feedbackExplanation: document.getElementById("feedback-explanation"),
+    checkBtn: document.getElementById("check-btn"),
+    nextBtn: document.getElementById("next-btn"),
+    scorePercent: document.getElementById("score-percent"),
+    scoreCount: document.getElementById("score-count"),
+    scoreMessage: document.getElementById("score-message"),
+    reviewList: document.getElementById("review-list"),
+    retryBtn: document.getElementById("retry-btn"),
+    homeBtn: document.getElementById("home-btn"),
+    resetHistoryBtn: document.getElementById("reset-history-btn")
+  };
+
+  function loadSeen() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) || {} : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveSeen() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seen));
+    } catch (e) {
+      /* almacenamiento no disponible: el quiz sigue funcionando en memoria */
+    }
+  }
+
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function shuffle(list) {
+    var copy = list.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function prepareQuestion(question) {
+    var order = shuffle(question.options.map(function (_, i) { return i; }));
+    return {
+      id: question.id,
+      unit: question.unit,
+      level: question.level,
+      q: question.q,
+      options: order.map(function (i) { return question.options[i]; }),
+      answer: order.indexOf(question.answer),
+      why: question.why
+    };
+  }
+
+  function showScreen(name) {
+    Object.keys(screens).forEach(function (key) {
+      screens[key].classList.toggle("is-active", key === name);
+    });
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function renderHomeControls() {
+    els.unitList.innerHTML = UNITS.map(function (unit) {
+      var active = unit.id === selectedUnit;
+      return '<button class="unit-card' + (active ? " is-selected" : "") + '" type="button" role="radio" ' +
+        'aria-checked="' + active + '" data-unit="' + unit.id + '">' +
+        '<span class="unit-card-check" aria-hidden="true">✓</span>' +
+        '<span class="unit-card-number">' + (unit.id === "all" ? "Repaso general" : "Unidad " + unit.id) + '</span>' +
+        '<span class="unit-card-title">' + unit.title + '</span>' +
+        '<span class="unit-card-desc">' + unit.desc + '</span>' +
+        '</button>';
+    }).join("");
+
+    els.countList.innerHTML = COUNTS.map(function (count) {
+      var active = count === selectedCount;
+      return '<button class="chip' + (active ? " is-selected" : "") + '" type="button" role="radio" ' +
+        'aria-checked="' + active + '" data-count="' + count + '">' +
+        (count === "Todas" ? "Todas" : count + " preguntas") + '</button>';
+    }).join("");
+  }
+
+  function updateDifficulty() {
+    var level = LEVELS[difficulty];
+    els.difficultyNumber.textContent = difficulty;
+    els.difficultyName.textContent = level.name;
+    els.difficultyHint.textContent = level.hint;
+  }
+
+  function buildPool() {
+    var level = LEVELS[difficulty];
+    var pool = window.QUESTION_BANK.filter(function (q) {
+      var inUnit = selectedUnit === "all" || q.unit === selectedUnit;
+      var inLevel = q.level >= level.min && q.level <= level.max;
+      return inUnit && inLevel;
+    });
+
+    var unseen = pool.filter(function (q) { return !seen[q.id]; });
+    var repeated = pool.filter(function (q) { return !!seen[q.id]; });
+    return shuffle(unseen).concat(shuffle(repeated));
+  }
+
+  function startQuiz() {
+    var pool = buildPool();
+    if (!pool.length) {
+      window.alert("No hay preguntas para esta combinación. Prueba con otra unidad o dificultad.");
+      return;
+    }
+
+    var wanted = selectedCount === "Todas" ? pool.length : selectedCount;
+    questions = pool.slice(0, wanted).map(prepareQuestion);
+    currentIndex = 0;
+    selectedAnswer = null;
+    checked = false;
+    answers = new Array(questions.length);
+
+    showScreen("quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var q = questions[currentIndex];
+
+    els.progressLabel.textContent = "Pregunta " + (currentIndex + 1) + " de " + questions.length;
+    var progress = Math.round(((currentIndex + (checked ? 1 : 0)) / questions.length) * 100);
+    els.progressFill.style.width = progress + "%";
+    els.progressTrack.setAttribute("aria-valuenow", String(progress));
+
+    els.questionUnit.textContent = "Unidad " + q.unit;
+    els.questionLevel.textContent = "Nivel " + q.level + " · " + LEVELS[q.level].name;
+    els.questionText.textContent = q.q;
+
+    els.options.innerHTML = q.options.map(function (option, i) {
+      return '<button class="option" type="button" data-index="' + i + '">' +
+        '<span class="option-letter">' + LETTERS[i] + '</span>' +
+        '<span class="option-text">' + escapeHtml(option) + '</span>' +
+        '</button>';
+    }).join("");
+
+    els.feedback.hidden = true;
+    els.checkBtn.hidden = false;
+    els.checkBtn.disabled = true;
+    els.checkBtn.textContent = "Elige una alternativa";
+    els.nextBtn.hidden = true;
+
+    seen[q.id] = Date.now();
+    saveSeen();
+  }
+
+  function selectOption(index) {
+    if (checked) return;
+    selectedAnswer = index;
+    Array.prototype.forEach.call(els.options.children, function (button, i) {
+      button.classList.toggle("is-selected", i === index);
+    });
+    els.checkBtn.disabled = false;
+    els.checkBtn.textContent = "Comprobar respuesta";
+  }
+
+  function checkAnswer() {
+    if (checked || selectedAnswer === null) return;
+    checked = true;
+
+    var q = questions[currentIndex];
+    var isCorrect = selectedAnswer === q.answer;
+    answers[currentIndex] = {
+      question: q,
+      chosen: selectedAnswer,
+      correct: isCorrect
+    };
+
+    Array.prototype.forEach.call(els.options.children, function (button, i) {
+      button.disabled = true;
+      button.classList.remove("is-selected");
+      if (i === q.answer) button.classList.add("is-correct");
+      if (i === selectedAnswer && !isCorrect) button.classList.add("is-wrong");
+    });
+
+    els.feedback.className = "feedback " + (isCorrect ? "is-good" : "is-bad");
+    els.feedbackIcon.textContent = isCorrect ? "✓" : "✕";
+    els.feedbackTitle.textContent = isCorrect ? "Correcto" : "No era esa";
+    els.feedbackExplanation.textContent = isCorrect
+      ? q.why
+      : q.why + " La respuesta correcta era " + LETTERS[q.answer] + ": " + q.options[q.answer] + ".";
+    els.feedback.hidden = false;
+
+    els.checkBtn.hidden = true;
+    els.nextBtn.hidden = false;
+    els.nextBtn.textContent = currentIndex === questions.length - 1 ? "Ver resultados →" : "Siguiente pregunta →";
+
+    var progress = Math.round(((currentIndex + 1) / questions.length) * 100);
+    els.progressFill.style.width = progress + "%";
+    els.progressTrack.setAttribute("aria-valuenow", String(progress));
+  }
+
+  function nextQuestion() {
+    if (!checked) return;
+    if (currentIndex === questions.length - 1) {
+      finishQuiz();
+      return;
+    }
+    currentIndex++;
+    selectedAnswer = null;
+    checked = false;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function finishQuiz() {
+    var correctCount = answers.filter(function (a) { return a && a.correct; }).length;
+    var percent = Math.round((correctCount / questions.length) * 100);
+
+    els.scorePercent.textContent = percent + "%";
+    els.scoreCount.textContent = correctCount + " de " + questions.length + " correctas";
+    els.scoreMessage.textContent = percent >= 80
+      ? "Muy bien: vas con mucha seguridad para el examen."
+      : percent >= 50
+        ? "Buen avance: revisa las incorrectas y vuelve a intentarlo."
+        : "Tranquilo: repasa las explicaciones y prueba con menor dificultad.";
+
+    els.reviewList.innerHTML = answers.map(function (a, i) {
+      if (!a) return "";
+      var q = a.question;
+      var status = a.correct ? "Correcta" : "Incorrecta";
+      var chosen = a.chosen === null ? "Sin responder" : LETTERS[a.chosen] + ": " + q.options[a.chosen];
+      var right = LETTERS[q.answer] + ": " + q.options[q.answer];
+      return '<article class="review-item' + (a.correct ? "" : " is-wrong") + '">' +
+        '<div class="review-item-head"><span class="review-status">' + status + '</span>' +
+        '<span>Pregunta ' + (i + 1) + ' · Unidad ' + q.unit + '</span></div>' +
+        '<p class="review-question">' + escapeHtml(q.q) + '</p>' +
+        '<p class="review-answer"><strong>Tu respuesta:</strong> ' + escapeHtml(chosen) + '</p>' +
+        (a.correct ? "" : '<p class="review-answer"><strong>Correcta:</strong> ' + escapeHtml(right) + '</p>') +
+        '<p class="review-why">' + escapeHtml(q.why) + '</p>' +
+        '</article>';
+    }).join("");
+
+    showScreen("results");
+  }
+
+  els.unitList.addEventListener("click", function (event) {
+    var card = event.target.closest(".unit-card");
+    if (!card) return;
+    selectedUnit = card.dataset.unit === "all" ? "all" : Number(card.dataset.unit);
+    renderHomeControls();
+  });
+
+  els.countList.addEventListener("click", function (event) {
+    var chip = event.target.closest(".chip");
+    if (!chip) return;
+    var value = chip.dataset.count;
+    selectedCount = value === "Todas" ? "Todas" : Number(value);
+    renderHomeControls();
+  });
+
+  els.difficultyRange.addEventListener("input", function () {
+    difficulty = Number(els.difficultyRange.value);
+    updateDifficulty();
+  });
+
+  els.startBtn.addEventListener("click", startQuiz);
+
+  els.options.addEventListener("click", function (event) {
+    var option = event.target.closest(".option");
+    if (option) selectOption(Number(option.dataset.index));
+  });
+
+  els.checkBtn.addEventListener("click", checkAnswer);
+  els.nextBtn.addEventListener("click", nextQuestion);
+
+  els.leaveBtn.addEventListener("click", function () {
+    if (window.confirm("¿Salir del quiz? Perderás tu avance.")) showScreen("home");
+  });
+
+  els.retryBtn.addEventListener("click", startQuiz);
+  els.homeBtn.addEventListener("click", function () { showScreen("home"); });
+
+  els.resetHistoryBtn.addEventListener("click", function () {
+    if (!window.confirm("¿Borrar el historial para que puedan aparecer preguntas ya vistas?")) return;
+    seen = {};
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignorar */ }
+    window.alert("Historial reiniciado.");
+  });
+
+  renderHomeControls();
+  updateDifficulty();
+  showScreen("home");
+})();
+
+</script>
+</body>
+</html>
